@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#534AB7">
+<title>Student Registration & Result</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --color-bg-page:#F3F2FB;
+  --color-background-primary:#FFFFFF;
+  --color-background-secondary:#F1EFFB;
+  --color-border-tertiary:#EAE8F5;
+  --color-border-secondary:#D9D7EA;
+  --color-border-danger:#D92D20;
+  --color-text-primary:#211E33;
+  --color-text-secondary:#6E6C84;
+  --color-text-danger:#B42318;
+  --border-radius-lg:16px;
+  --border-radius-md:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-sans);background:var(--color-bg-page);color:var(--color-text-primary);min-height:100vh;-webkit-font-smoothing:antialiased}
+.page{max-width:680px;margin:0 auto;padding:2rem 1rem 3rem}
+.page-header{text-align:center;margin-bottom:1.5rem}
+.header-icon{width:48px;height:48px;border-radius:50%;background:#EEEDFE;color:#3C3489;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px}
+.page-header h1{font-size:22px;font-weight:600;letter-spacing:-0.01em;color:var(--color-text-primary);margin-bottom:4px}
+.page-header p{font-size:13px;color:var(--color-text-secondary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(33,30,51,0.04),0 6px 20px rgba(33,30,51,0.05)}
+.section-title{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
+.section-title i{font-size:18px;color:var(--color-text-secondary)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-size:13px;color:var(--color-text-secondary);font-weight:500}
+input[type=text],input[type=number],select{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none;transition:border-color 0.15s}
+input:focus,select:focus{border-color:#534AB7;box-shadow:0 0 0 2px rgba(83,74,183,0.12)}
+input.err,select.err{border-color:var(--color-border-danger)}
+.radio-group{display:flex;gap:16px;padding:8px 0}
+.radio-option{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:var(--color-text-primary)}
+.radio-option input{width:16px;height:16px;cursor:pointer;accent-color:#534AB7}
+.err-msg{font-size:12px;color:var(--color-text-danger);display:none;align-items:center;gap:4px}
+.err-msg.show{display:flex}
+.marks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.btn-row{display:flex;gap:10px;margin-top:0.5rem}
+.btn{padding:9px 20px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-sans)}
+.btn-primary{background:#534AB7;color:#fff;border:none;flex:1}
+.btn-primary:hover{background:#3C3489}
+.btn-primary:active{transform:scale(0.98)}
+.btn-secondary{background:transparent;color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary)}
+.btn-secondary:hover{background:var(--color-background-secondary)}
+.btn-secondary:active{transform:scale(0.98)}
+.result-card{display:none}
+.result-header{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.avatar{width:48px;height:48px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px;color:#3C3489;flex-shrink:0}
+.result-name{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.result-meta{font-size:13px;color:var(--color-text-secondary)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--color-text-secondary);display:flex;align-items:center;gap:5px}
+.info-label i{font-size:15px}
+.info-val{font-weight:500;color:var(--color-text-primary);text-align:right;word-break:break-word}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 10px;text-align:center}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+.stat-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.grade-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-size:16px;font-weight:500}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:500}
+.pass{background:#EAF3DE;color:#27500A}
+.fail{background:#FCEBEB;color:#791F1F}
+.grade-aplus{background:#EEEDFE;color:#26215C}
+.grade-a{background:#E6F1FB;color:#042C53}
+.grade-b{background:#EAF3DE;color:#173404}
+.grade-c{background:#FAEEDA;color:#412402}
+.grade-f{background:#FCEBEB;color:#501313}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1rem 0}
+
+@media (max-width:600px){
+  .page{padding:1.5rem 0.85rem 2.5rem}
+  .page-header h1{font-size:19px}
+  .card{padding:1.1rem;border-radius:14px}
+  .section-title{font-size:15px}
+  .form-grid{grid-template-columns:1fr;gap:14px}
+  .marks-grid{grid-template-columns:1fr;gap:14px}
+  input[type=text],input[type=number],select{font-size:16px;padding:10px 12px}
+  .btn-row{flex-direction:column}
+  .btn{width:100%;padding:12px 18px;font-size:15px}
+  .result-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-val{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="page-header">
+    <div class="header-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+    <h1>Student Registration</h1>
+    <p>Fill in the details below to generate the result card</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><i class="ti ti-user-circle" aria-hidden="true"></i> Personal details</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="sname">Student name</label>
+        <input type="text" id="sname" placeholder="Enter full name">
+        <div class="err-msg" id="err-name"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Name cannot be empty</span></div>
+      </div>
+      <div class="form-group">
+        <label for="semail">Email address</label>
+        <input type="text" id="semail" placeholder="student@example.com">
+        <div class="err-msg" id="err-email"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Enter a valid email with @ and .</span></div>
+      </div>
+      <div class="form-group">
+        <label for="sphone">Phone number</label>
+        <input type="text" id="sphone" placeholder="10-digit number" maxlength="10">
+        <div class="err-msg" id="err-phone"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Enter exactly 10 digits</span></div>
+      </div>
+      <div class="form-group">
+        <label>Course</label>
+        <select id="scourse">
+          <option value="">-- Select a course --</option>
+          <option>Full Stack Development</option>
+          <option>Java Development</option>
+          <option>Python Development</option>
+          <option>Data Science</option>
+        </select>
+        <div class="err-msg" id="err-course"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Please select a course</span></div>
+      </div>
+      <div class="form-group full">
+        <label>Gender</label>
+        <div class="radio-group" id="gender-group">
+          <label class="radio-option"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="radio-option"><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+        <div class="err-msg" id="err-gender"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Please select a gender</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><i class="ti ti-pencil" aria-hidden="true"></i> Marks entry <span style="font-size:12px;color:var(--color-text-secondary);font-weight:400">(out of 100)</span></div>
+    <div class="marks-grid">
+      <div class="form-group">
+        <label for="mhtml">HTML marks</label>
+        <input type="number" id="mhtml" placeholder="0–100" min="0" max="100">
+        <div class="err-msg" id="err-html"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Enter a value between 0 and 100</span></div>
+      </div>
+      <div class="form-group">
+        <label for="mcss">CSS marks</label>
+        <input type="number" id="mcss" placeholder="0–100" min="0" max="100">
+        <div class="err-msg" id="err-css"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Enter a value between 0 and 100</span></div>
+      </div>
+      <div class="form-group">
+        <label for="mjs">JavaScript marks</label>
+        <input type="number" id="mjs" placeholder="0–100" min="0" max="100">
+        <div class="err-msg" id="err-js"><i class="ti ti-alert-circle" style="font-size:13px"></i><span>Enter a value between 0 and 100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="generateResult()"><i class="ti ti-report-analytics" aria-hidden="true"></i> Generate result</button>
+    <button class="btn btn-secondary" onclick="resetForm()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
+  </div>
+
+  <div class="card result-card" id="result-card" style="margin-top:1rem">
+    <div class="section-title"><i class="ti ti-certificate" aria-hidden="true"></i> Result card</div>
+    <div class="result-header">
+      <div class="avatar" id="r-avatar">--</div>
+      <div>
+        <div class="result-name" id="r-name">--</div>
+        <div class="result-meta" id="r-course">--</div>
+      </div>
+    </div>
+
+    <div class="result-grid">
+      <div>
+        <div class="info-row"><span class="info-label"><i class="ti ti-mail" aria-hidden="true"></i>Email</span><span class="info-val" id="r-email">--</span></div>
+        <div class="info-row"><span class="info-label"><i class="ti ti-phone" aria-hidden="true"></i>Phone</span><span class="info-val" id="r-phone">--</span></div>
+        <div class="info-row"><span class="info-label"><i class="ti ti-user" aria-hidden="true"></i>Gender</span><span class="info-val" id="r-gender">--</span></div>
+      </div>
+      <div>
+        <div class="info-row"><span class="info-label"><i class="ti ti-code" aria-hidden="true"></i>HTML</span><span class="info-val" id="r-html">--</span></div>
+        <div class="info-row"><span class="info-label"><i class="ti ti-palette" aria-hidden="true"></i>CSS</span><span class="info-val" id="r-css">--</span></div>
+        <div class="info-row"><span class="info-label"><i class="ti ti-brand-javascript" aria-hidden="true"></i>JavaScript</span><span class="info-val" id="r-js">--</span></div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total</div>
+        <div class="stat-val" id="r-total">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Percentage</div>
+        <div class="stat-val" id="r-pct">--%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Grade</div>
+        <div style="display:flex;justify-content:center;margin-top:2px"><span class="grade-badge" id="r-grade-badge">--</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Status</div>
+        <div style="display:flex;justify-content:center;margin-top:4px"><span class="status-badge" id="r-status">--</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showErr(id, show) {
+  let el = document.getElementById(id);
+  if (show) el.classList.add('show'); else el.classList.remove('show');
+}
+function markField(id, hasErr) {
+  let el = document.getElementById(id);
+  if (el) { if (hasErr) el.classList.add('err'); else el.classList.remove('err'); }
+}
+
+function generateResult() {
+  let valid = true;
+
+  let name = document.getElementById('sname').value.trim();
+  let nameErr = name.length === 0;
+  showErr('err-name', nameErr); markField('sname', nameErr);
+  if (nameErr) valid = false;
+
+  let email = document.getElementById('semail').value.trim();
+  let emailErr = !email.includes('@') || !email.includes('.');
+  showErr('err-email', emailErr); markField('semail', emailErr);
+  if (emailErr) valid = false;
+
+  let phone = document.getElementById('sphone').value.trim();
+  let phoneErr = phone.length !== 10 || isNaN(phone);
+  showErr('err-phone', phoneErr); markField('sphone', phoneErr);
+  if (phoneErr) valid = false;
+
+  let course = document.getElementById('scourse').value;
+  let courseErr = course === '';
+  showErr('err-course', courseErr); markField('scourse', courseErr);
+  if (courseErr) valid = false;
+
+  let genderEl = document.querySelector('input[name="gender"]:checked');
+  let genderErr = !genderEl;
+  showErr('err-gender', genderErr);
+  if (genderErr) valid = false;
+
+  function validateMark(id, errId) {
+    let val = document.getElementById(id).value.trim();
+    let n = Number(val);
+    let err = val === '' || isNaN(n) || n < 0 || n > 100;
+    showErr(errId, err); markField(id, err);
+    return err ? null : n;
+  }
+
+  let html = validateMark('mhtml', 'err-html');
+  let css  = validateMark('mcss',  'err-css');
+  let js   = validateMark('mjs',   'err-js');
+  if (html === null || css === null || js === null) valid = false;
+
+  if (!valid) return;
+
+  let total = html + css + js;
+  let pct   = total / 3;
+
+  let grade, gradeClass;
+  if (pct >= 90) { grade = 'A+'; gradeClass = 'grade-aplus'; }
+  else if (pct >= 75) { grade = 'A';  gradeClass = 'grade-a'; }
+  else if (pct >= 60) { grade = 'B';  gradeClass = 'grade-b'; }
+  else if (pct >= 40) { grade = 'C';  gradeClass = 'grade-c'; }
+  else               { grade = 'F';  gradeClass = 'grade-f'; }
+
+  let status = pct >= 40 ? 'pass' : 'fail';
+  let gender = genderEl.value;
+
+  let initials = name.split(' ').map(w => w[0] || '').join('').slice(0,2).toUpperCase();
+  document.getElementById('r-avatar').textContent = initials;
+  document.getElementById('r-name').textContent   = name;
+  document.getElementById('r-course').textContent = course;
+  document.getElementById('r-email').textContent  = email;
+  document.getElementById('r-phone').textContent  = phone;
+  document.getElementById('r-gender').textContent = gender;
+  document.getElementById('r-html').textContent   = html + ' / 100';
+  document.getElementById('r-css').textContent    = css  + ' / 100';
+  document.getElementById('r-js').textContent     = js   + ' / 100';
+  document.getElementById('r-total').textContent  = total;
+  document.getElementById('r-pct').textContent    = pct.toFixed(2) + '%';
+
+  let gb = document.getElementById('r-grade-badge');
+  gb.textContent = grade;
+  gb.className = 'grade-badge ' + gradeClass;
+
+  let sb = document.getElementById('r-status');
+  sb.textContent = status === 'pass' ? '✓ Pass' : '✗ Fail';
+  sb.className = 'status-badge ' + status;
+
+  let rc = document.getElementById('result-card');
+  rc.style.display = 'block';
+  rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetForm() {
+  ['sname','semail','sphone','mhtml','mcss','mjs'].forEach(id => {
+    let el = document.getElementById(id);
+    el.value = '';
+    el.classList.remove('err');
+  });
+  document.getElementById('scourse').value = '';
+  document.getElementById('scourse').classList.remove('err');
+  document.querySelectorAll('input[name="gender"]').forEach(r => r.checked = false);
+  ['err-name','err-email','err-phone','err-course','err-gender','err-html','err-css','err-js'].forEach(id => showErr(id, false));
+  document.getElementById('result-card').style.display = 'none';
+}
+</script>
+</body>
+</html>
